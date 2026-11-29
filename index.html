@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uji Coba Tes SAS SMP - MTs Negeri 1 Tuban</title>
+<style>
+:root{--navy:#15365b;--blue:#2367a5;--gold:#e8b84a;--green:#198754;--red:#c0392b;--bg:#f2f5f9;--ink:#1f2937}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Arial, sans-serif;color:var(--ink)}
+button,input{font:inherit} .hidden{display:none!important}
+.screen{min-height:100vh;padding:28px 16px;display:flex;align-items:center;justify-content:center}
+.panel{width:min(940px,100%);background:#fff;border-radius:18px;box-shadow:0 12px 36px #19365318;padding:32px}
+.start-panel{text-align:center;max-width:760px;border-top:7px solid var(--gold)}
+.logo-wrap{width:112px;height:112px;border-radius:50%;margin:0 auto 18px;background:#f1f5f9;border:2px dashed #9aaec2;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#60758b;font-size:12px}
+.logo-wrap img{width:100%;height:100%;object-fit:contain}.logo-upload{font-size:12px;color:#526579;margin:0 auto 18px}
+.school-title{font-family:"Arial Nova Cond","Arial Narrow",Arial,sans-serif;font-stretch:condensed;font-weight:800;letter-spacing:1.2px;color:var(--navy);line-height:1.25}
+.school-title h1{font-size:clamp(25px,4vw,38px);margin:0 0 6px}.school-title h2{font-size:clamp(20px,3vw,28px);margin:0 0 6px}.school-title h3{font-size:20px;margin:0 0 24px;color:#a97913}
+.rule{height:3px;width:100px;background:var(--gold);margin:0 auto 24px;border-radius:5px}
+.identity{max-width:480px;margin:auto;text-align:left}.field{margin:14px 0}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px;color:#34465a}.field input{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:9px;outline:none}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2367a51a}
+.primary,.secondary,.danger{border:0;border-radius:9px;padding:12px 20px;font-weight:700;cursor:pointer}.primary{background:var(--navy);color:white}.primary:hover{background:#204d7c}.secondary{background:#e8eef5;color:#29435e}.danger{background:#fae8e6;color:#9b2c22}
+.error{color:var(--red);font-size:13px;margin-top:10px;min-height:18px}.credit{position:fixed;right:18px;bottom:12px;font-size:12px;color:#718096}
+.modal-backdrop{position:fixed;inset:0;background:#0d223dcc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal{background:white;border-radius:16px;padding:26px;width:min(560px,100%);box-shadow:0 20px 60px #0004}.modal h2{margin-top:0;color:var(--navy)}.modal .identity-summary{background:#f3f6fa;padding:12px 15px;border-radius:9px;line-height:1.7;margin:14px 0}.modal li{margin:9px 0}
+.exam{width:min(1200px,100%);margin:auto}.exam-header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:white;padding:14px 18px;border-radius:13px 13px 0 0}.exam-header strong{font-size:17px}.timer{font-weight:800;background:#ffffff20;padding:8px 12px;border-radius:8px;font-variant-numeric:tabular-nums}
+.exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;background:white;padding:20px;border-radius:0 0 13px 13px;box-shadow:0 10px 30px #19365312}
+.question-card{border:1px solid #e2e8f0;border-radius:12px;padding:22px;min-height:450px}.q-meta{font-size:12px;color:#64748b;margin-bottom:12px}.stimulus{font:11px/1.65 Arial,sans-serif;margin-bottom:16px;white-space:pre-line}.stimulus .source{display:block;font:italic 8px Arial,sans-serif;color:#667085;margin-top:8px}.stimulus a{color:#1670c5}.question-text{font:11px/1.65 Arial,sans-serif;font-weight:600;margin:12px 0 18px;white-space:pre-line}.instruction{font:11px Arial,sans-serif;color:#526579;margin:8px 0}
+.options{display:grid;gap:10px}.option{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid #d9e1ea;border-radius:10px;cursor:pointer;font:11px/1.55 Arial,sans-serif;transition:.15s}.option:hover{border-color:#6d95bd;background:#f7faff}.option.selected{border:2px solid var(--blue);background:#eaf3fc;padding:11px}.letter{flex:0 0 27px;height:27px;border:1.5px solid #8194a8;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#526579}.option.selected .letter{background:var(--blue);color:white;border-color:var(--blue)}
+.question-actions{display:flex;gap:10px;margin-top:24px;justify-content:flex-start}.side-card{border:1px solid #e2e8f0;border-radius:12px;padding:15px;height:max-content}.side-card h3{font-size:14px;margin:0 0 12px;color:var(--navy)}.number-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.number{height:36px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;color:#334155}.number.answered{background:#d8f3e4;border-color:#63b88a;color:#146c43}.number.current{background:#dbeafe;border:2px solid var(--blue);color:#174b80}.number.doubt{background:#fff0c2;border-color:#e3b341;color:#795a0b}.legend{font-size:11px;color:#64748b;display:grid;gap:7px;margin-top:14px}.legend span{display:flex;align-items:center;gap:7px}.dot{width:12px;height:12px;border-radius:3px;border:1px solid #aab6c3;display:inline-block}.dot.green{background:#d8f3e4}.dot.blue{background:#dbeafe;border:2px solid var(--blue)}.dot.yellow{background:#fff0c2}
+.progress{font-size:12px;color:#64748b;margin-top:12px}.finish-row{display:flex;justify-content:flex-end;margin-top:14px}
+.result{max-width:680px;text-align:center}.result h1{color:var(--navy);font-size:34px}.score{font-size:56px;font-weight:800;color:var(--green);margin:18px 0}.result p{line-height:1.7}
+@media(max-width:800px){.exam-layout{grid-template-columns:1fr}.side-card{order:-1}.number-grid{grid-template-columns:repeat(10,1fr)}.question-card{min-height:unset}.panel{padding:22px}.credit{position:static;text-align:right;margin:12px}}
+@media(max-width:430px){.number-grid{grid-template-columns:repeat(6,1fr)}.exam-header{align-items:flex-start;flex-direction:column}.question-actions{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<section id="startScreen" class="screen">
+ <div class="panel start-panel">
+  <div class="logo-wrap" id="logoWrap"><span>LOGO<br>SEKOLAH</span></div>
+  <div class="logo-upload"><label for="logoInput">Pilih file logo sekolah (opsional): </label><input id="logoInput" type="file" accept="image/*"></div>
+  <div class="school-title">
+   <h1>UJI COBA TES SAS SMP</h1>
+   <h2>MTS NEGERI 1 TUBAN</h2>
+   <h3>TAHUN 2027</h3>
+  </div>
+  <div class="rule"></div>
+  <div class="identity">
+   <div class="field"><label for="nama">Nama</label><input id="nama" autocomplete="name" placeholder="Masukkan nama lengkap"></div>
+   <div class="field"><label for="nisn">NISN</label><input id="nisn" inputmode="numeric" placeholder="Masukkan NISN"></div>
+   <div class="field"><label for="token">Token</label><input id="token" autocomplete="off" placeholder="Masukkan token ujian"></div>
+   <button class="primary" id="startBtn" style="width:100%;margin-top:8px">Masuk</button>
+   <div class="error" id="loginError" role="alert"></div>
+  </div>
+ </div>
+</section>
+<div class="credit" id="credit">Dibuat oleh: Lia Ruliana</div>
+
+<div class="modal-backdrop hidden" id="instructionModal">
+ <div class="modal">
+  <h2>Konfirmasi Identitas & Petunjuk Pengerjaan</h2>
+  <div class="identity-summary" id="identitySummary"></div>
+  <ol>
+   <li>Soal terdiri dari 30 butir soal dengan waktu mengerjakan maksimal 75 menit.</li>
+   <li>Periksa kembali jawaban Anda. Pastikan Anda menjawab dengan benar.</li>
+  </ol>
+  <p><strong>Selamat mengerjakan!</strong></p>
+  <div style="display:flex;justify-content:flex-end;margin-top:22px"><button class="primary" id="understoodBtn">Saya Mengerti, Saya Siap Mengerjakan</button></div>
+ </div>
+</div>
+
+<section id="examScreen" class="screen hidden" style="align-items:flex-start">
+ <div class="exam">
+  <header class="exam-header"><strong>UJI COBA TES SAS SMP · MTs NEGERI 1 TUBAN</strong><div class="timer" id="timer">75:00</div></header>
+  <div class="exam-layout">
+   <main class="question-card">
+    <div class="q-meta" id="qMeta">Soal 1 dari 30</div>
+    <div id="stimulus" class="stimulus"></div>
+    <div id="instruction" class="instruction"></div>
+    <div id="questionText" class="question-text"></div>
+    <div id="options" class="options"></div>
+    <div class="question-actions">
+     <button class="secondary" id="skipBtn">Lewati</button>
+     <button class="secondary" id="doubtBtn">Ragu-ragu</button>
+    </div>
+   </main>
+   <aside class="side-card">
+    <h3>Nomor Soal</h3>
+    <div class="number-grid" id="numberGrid"></div>
+    <div class="legend">
+     <span><i class="dot green"></i> Sudah dijawab</span>
+     <span><i class="dot yellow"></i> Ragu-ragu</span>
+     <span><i class="dot blue"></i> Sedang dibuka</span>
+     <span><i class="dot"></i> Belum dijawab</span>
+    </div>
+    <div class="progress" id="progress">Terjawab: 0 dari 30</div>
+    <div class="finish-row"><button class="primary hidden" id="finishBtn">Selesai</button></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="resultScreen" class="screen hidden">
+ <div class="panel result">
+  <h1>Selamat!</h1>
+  <p>Anda telah menyelesaikan Uji Coba Tes Kemampuan Akademik (TKA). Nilai yang anda dapatkan adalah</p>
+  <div class="score" id="score">0,00</div>
+  <p id="resultIdentity"></p>
+  <button class="primary" onclick="window.print()">Cetak Hasil</button>
+ </div>
+</section>
+
+<script>
+const questions = [
+{stimulus:"Bacalah teks berikut untuk menjawab soal nomor 1–3!\\n\\nPesona Pantai Boom Tuban\\n\\nPantai Boom merupakan salah satu objek wisata yang terletak di Kabupaten Tuban, Jawa Timur. Pantai ini memiliki pemandangan laut yang indah dengan hamparan air berwarna biru. Di sepanjang kawasan pantai, pengunjung dapat menikmati angin laut yang sejuk. Beberapa perahu nelayan tampak bersandar di tepi pantai. Saat sore hari, langit berubah menjadi jingga ketika matahari mulai terbenam.",q:"Objek utama yang dideskripsikan dalam teks tersebut adalah ....",o:["perahu nelayan yang bersandar di pantai","keindahan Pantai Boom di Kabupaten Tuban","kegiatan nelayan mencari ikan di laut","suasana sore hari di Kabupaten Tuban"],a:1},
+{stimulus:"",q:"Berdasarkan teks tersebut, perahu nelayan terlihat ....",o:["berlayar menuju tengah laut","berlabuh di sekitar pelabuhan besar","bersandar di tepi pantai","digunakan wisatawan untuk berkeliling"],a:2},
+{stimulus:"",q:"Makna kata terbenam dalam kalimat terakhir teks tersebut adalah ....",o:["matahari mulai menghilang di bawah cakrawala","matahari mulai bersinar dengan sangat terang","matahari berada tepat di atas permukaan laut","matahari mulai muncul dari balik perbukitan"],a:0},
+{stimulus:"Perhatikan kalimat berikut!\\n\\n“Deretan pohon kelapa melambai-lambai menyambut kedatangan para wisatawan.”",q:"Majas yang digunakan dalam kalimat tersebut adalah ....",o:["hiperbola","metafora","asosiasi","personifikasi"],a:3},
+{stimulus:"Perhatikan paragraf berikut!\\n\\n“Taman sekolahku sangat indah. Berbagai tanaman tumbuh di dalamnya. Bunga mawar berwarna merah dan putih menghiasi sudut taman. Daun tanaman tampak hijau dan segar. Beberapa kupu-kupu beterbangan di antara bunga.”",q:"Kalimat yang berfungsi sebagai kalimat perincian adalah ....",o:["Taman sekolahku sangat indah.","Berbagai tanaman tumbuh di dalamnya.","Bunga mawar berwarna merah dan putih menghiasi sudut taman.","Taman sekolah menjadi tempat favorit seluruh siswa."],a:2},
+{stimulus:"Perhatikan kalimat berikut!\\n\\n“Pantai itu sangat indah sekali sehingga banyak wisatawan datang berkunjung.”",q:"Perbaikan kalimat tersebut agar menjadi kalimat efektif adalah ....",o:["Pantai itu sangat indah sekali dan banyak wisatawan datang.","Pantai itu indah sehingga banyak wisatawan berkunjung.","Pantai itu paling sangat indah sehingga ramai wisatawan.","Pantai itu sangat indah sekali banyak wisatawan berkunjung."],a:1},
+{stimulus:"Perhatikan teks deskripsi berikut!\\n\\nPerpustakaan sekolahku terletak di sebelah ruang guru. Ruangan itu cukup luas dan memiliki banyak jendela. Rak-rak buku tersusun rapi di sepanjang dinding. Terdapat meja baca, kursi, dan komputer untuk mencari informasi. Suasana perpustakaan terasa tenang sehingga siswa nyaman membaca.\\n\\nSeorang siswa ingin menambahkan kalimat berikut ke dalam teks tersebut.\\n\\n“Setiap pagi, para pedagang menjajakan sayuran segar di pasar tradisional.”",q:"Mengapa kalimat tersebut kurang tepat jika dimasukkan ke dalam teks deskripsi?",o:["Kalimat tersebut menggunakan kata-kata yang sulit dipahami.","Kalimat tersebut terlalu pendek dibandingkan kalimat lainnya.","Kalimat tersebut tidak sesuai dengan objek yang sedang dideskripsikan.","Kalimat tersebut tidak menjelaskan suasana suatu tempat."],a:2},
+{stimulus:"Bacalah teks berikut!\\n\\n“Air terjun itu memiliki pemandangan yang indah. Airnya jatuh dari tebing yang tinggi. Di sekelilingnya terdapat pepohonan rindang. Suaranya terdengar merdu.”",q:"Agar teks tersebut menjadi lebih hidup dan memberikan gambaran yang lebih jelas kepada pembaca, perbaikan terbaik adalah ....",o:["Menambahkan rincian warna air, suara gemericik, dan suasana sejuk di sekitar air terjun.","Mengganti seluruh kalimat dengan cerita tentang perjalanan menuju air terjun.","Menghilangkan kalimat tentang pepohonan agar paragraf lebih singkat.","Menambahkan informasi tentang harga tiket dan jadwal kendaraan umum."],a:0},
+{stimulus:"Bacalah puisi berikut untuk menjawab soal nomor 9–10!\\n\\nPergi ke pasar membeli jamu,\\nJamu diminum bersama teman.\\nHormatilah selalu orang tuamu,\\nAgar hidup mendapat keberkahan.",q:"Puisi rakyat tersebut termasuk jenis ....",o:["gurindam","syair","karmina","pantun"],a:3},
+{stimulus:"",q:"Amanat yang terkandung dalam puisi tersebut adalah ....",o:["Kita harus rajin membeli jamu setiap hari.","Kita harus menghormati orang tua agar memperoleh kebaikan hidup.","Kita harus selalu pergi ke pasar bersama teman.","Kita harus berbagi minuman dengan keluarga."],a:1},
+{stimulus:"Berikut ini yang merupakan ciri-ciri gurindam adalah ....",q:"Pilih jawaban yang paling tepat.",o:["Terdiri atas empat baris dan bersajak a-b-a-b.","Terdiri atas dua baris, bersajak a-a, dan memiliki hubungan sebab-akibat.","Terdiri atas empat baris dan seluruh baris merupakan sampiran.","Terdiri atas dua baris dan setiap baris tidak memiliki hubungan makna."],a:1},
+{stimulus:"Perhatikan larik gurindam berikut!\\n\\n“Jika rajin menuntut ilmu”",q:"Jumlah suku kata pada larik tersebut adalah ....",o:["7 suku kata","8 suku kata","9 suku kata","10 suku kata"],a:1},
+{stimulus:"Perhatikan pantun berikut!\\n\\nBuah mangga buah kedondong,\\nDibawa pulang dari kota.\\nJika ingin menjadi orang,\\nHormati guru dan orang tua.",q:"Berdasarkan isinya, pantun tersebut termasuk ....",o:["pantun jenaka","pantun teka-teki","pantun nasihat","pantun percintaan"],a:2},
+{stimulus:"Perhatikan gurindam berikut!\\n\\nJika ilmu rajin dicari,\\nMasa depan cerah berseri.",q:"Analisis yang paling tepat mengenai pesan gurindam tersebut adalah ....",o:["Keberhasilan hanya ditentukan oleh keberuntungan.","Belajar cukup dilakukan ketika menghadapi ujian.","Masa depan tidak berkaitan dengan kebiasaan belajar.","Kesungguhan dalam mencari ilmu dapat membantu meraih masa depan yang baik."],a:3},
+{stimulus:"Seorang siswa ingin membuat pantun nasihat dengan tema menjaga lingkungan. Ia menulis pantun berikut.\\n\\nPergi ke taman memetik melati,\\nBunga disimpan di dalam peti.\\nBuanglah sampah pada tempatnya,\\nAgar lingkungan bersih dan lestari.",q:"Penilaian yang paling tepat terhadap pantun tersebut adalah ....",o:["Isi pantun sesuai dengan tema, tetapi pola sajaknya belum sepenuhnya sesuai dengan pola pantun.","Pantun tersebut sudah tepat karena seluruh barisnya merupakan sampiran.","Pantun tersebut termasuk gurindam karena memiliki empat baris.","Pantun tersebut tidak memiliki pesan karena hanya berisi kegiatan sehari-hari."],a:0},
+{stimulus:"Bacalah cerita berikut untuk menjawab soal nomor 16–22!\\n\\nPintu Ajaib di Perpustakaan\\n\\nPada suatu sore, Raka sedang membaca buku di perpustakaan sekolah. Ketika hendak mengambil buku di rak paling atas, ia menemukan sebuah pintu kecil berwarna keemasan. Pintu itu tidak pernah dilihatnya sebelumnya.\\n\\nDengan rasa penasaran, Raka membuka pintu tersebut. Tiba-tiba, cahaya biru menyilaukan muncul dan membawanya ke sebuah negeri ajaib. Di sana, pohon-pohon dapat berbicara dan sungai mengalirkan air berwarna perak. Raka bertemu seekor burung bernama Lilo yang dapat berbicara seperti manusia.\\n\\n“Tolong aku, Raka! Naga Hitam telah mencuri Kristal Cahaya yang menjaga negeri ini,” kata Lilo dengan cemas.\\n\\nRaka bersedia membantu. Ia mengikuti Lilo menuju gua tempat Naga Hitam tinggal. Ketika sampai di gua, naga itu menghalangi jalan mereka dan mengeluarkan api dari mulutnya. Raka sempat ketakutan, tetapi ia tidak menyerah. Ia mengingat pesan Lilo bahwa naga tersebut takut terhadap cahaya.\\n\\nRaka mengambil cermin kecil dari tasnya. Ia mengarahkan cahaya matahari ke mata naga menggunakan cermin itu. Naga pun mundur dan menjatuhkan Kristal Cahaya.\\n\\nAkhirnya, Raka berhasil mengembalikan kristal tersebut. Negeri ajaib kembali terang. Lilo mengucapkan terima kasih. Sesaat kemudian, Raka kembali ke perpustakaan sekolah. Ia tersenyum karena menyadari bahwa keberanian dan kecerdikan dapat membantu mengatasi kesulitan.",q:"Tokoh utama dalam cerita fantasi tersebut adalah ....",o:["Lilo","Raka","Naga Hitam","penjaga perpustakaan"],a:1},
+{stimulus:"",q:"Latar tempat ketika Raka bertemu dengan Lilo adalah ....",o:["ruang kelas","halaman sekolah","negeri ajaib","rumah Raka"],a:2},
+{stimulus:"",q:"Bagian cerita yang menunjukkan komplikasi atau munculnya masalah adalah ....",o:["Raka menemukan pintu kecil berwarna keemasan.","Raka kembali ke perpustakaan sekolah.","Negeri ajaib kembali terang setelah kristal ditemukan.","Naga Hitam mencuri Kristal Cahaya sehingga negeri ajaib terancam gelap."],a:3},
+{stimulus:"",q:"Watak Raka berdasarkan tindakannya dalam cerita tersebut adalah ....",o:["pemberani dan cerdik","pemarah dan keras kepala","sombong dan serakah","penakut dan mudah menyerah"],a:0},
+{stimulus:"",q:"Peristiwa yang menyebabkan Naga Hitam menjatuhkan Kristal Cahaya adalah ....",o:["Lilo meminta naga mengembalikan kristal.","Raka mengarahkan pantulan cahaya matahari menggunakan cermin.","Raka berlari meninggalkan gua.","Naga merasa bosan menjaga kristal."],a:1},
+{stimulus:"",q:"Jika Raka tidak mengingat informasi dari Lilo bahwa naga takut terhadap cahaya, kemungkinan yang paling masuk akal adalah ....",o:["Raka langsung berhasil mengambil kristal tanpa kesulitan.","Naga akan mengembalikan kristal dengan sendirinya.","Raka mungkin kesulitan menemukan cara untuk mengalahkan naga.","Lilo akan berubah menjadi naga yang lebih besar."],a:2},
+{stimulus:"",q:"Seorang pembaca menyimpulkan bahwa cerita tersebut mengajarkan pentingnya keberanian dan kecerdikan dalam menghadapi masalah. Bukti paling kuat yang mendukung kesimpulan tersebut adalah ....",o:["Raka sedang membaca buku di perpustakaan sekolah.","Raka menemukan pintu kecil berwarna keemasan.","Lilo dapat berbicara seperti manusia.","Raka menggunakan informasi dan cermin untuk mengatasi ancaman Naga Hitam."],a:3},
+{stimulus:"Bacalah teks berikut untuk menjawab soal nomor 23–25!\\n\\nCara Membuat Jus Mangga\\n\\nJus mangga merupakan minuman segar yang mudah dibuat di rumah. Minuman ini cocok dinikmati saat cuaca panas.\\n\\nBahan:\\n• 1 buah mangga matang\\n• 150 ml air matang\\n• 2 sendok makan gula\\n• Es batu secukupnya\\n\\nLangkah-langkah:\\n1. Kupas mangga dan potong menjadi beberapa bagian.\\n2. Masukkan potongan mangga ke dalam blender.\\n3. Tambahkan air dan gula.\\n4. Blender semua bahan hingga halus.\\n5. Tuangkan jus ke dalam gelas dan tambahkan es batu.",q:"Tujuan teks prosedur tersebut adalah ....",o:["menjelaskan sejarah buah mangga","menggambarkan ciri-ciri buah mangga","memberikan petunjuk membuat jus mangga","menjelaskan manfaat seluruh jenis buah"],a:2},
+{stimulus:"",q:"Kalimat yang menggunakan kata kerja imperatif dalam teks tersebut adalah ....",o:["Jus mangga merupakan minuman segar.","Minuman ini cocok dinikmati saat cuaca panas.","Es batu secukupnya.","Masukkan potongan mangga ke dalam blender."],a:3},
+{stimulus:"",q:"Bagian teks yang berisi bahan-bahan yang diperlukan untuk membuat jus mangga disebut ....",o:["alat dan bahan","tujuan","penutup","langkah-langkah"],a:0},
+{stimulus:"Perhatikan kalimat berikut!\\n\\n“Jangan menuangkan air panas ke dalam wadah plastik tipis!”",q:"Kalimat tersebut termasuk ....",o:["kalimat deklaratif","kalimat larangan","kalimat interogatif","kalimat berita"],a:1},
+{stimulus:"Perhatikan kalimat berikut!\\n\\n“Potonglah wortel menggunakan pisau yang tajam.”",q:"Kata yang menunjukkan keterangan alat adalah ....",o:["potonglah","wortel","menggunakan pisau yang tajam","yang tajam"],a:2},
+{stimulus:"Perhatikan langkah-langkah membuat teh berikut!\\n\\n(1) Masukkan teh celup ke dalam gelas.\\n(2) Tuangkan air panas ke dalam gelas.\\n(3) Tambahkan gula secukupnya.\\n(4) Aduk hingga gula larut.\\n(5) Angkat teh celup sebelum disajikan.",q:"Urutan langkah yang paling tepat agar menghasilkan teh manis adalah ....",o:["(2) – (1) – (3) – (4) – (5)","(3) – (4) – (1) – (2) – (5)","(1) – (3) – (4) – (5) – (2)","(5) – (2) – (1) – (3) – (4)"],a:0},
+{stimulus:"Seorang siswa membuat teks prosedur menanam cabai dalam pot dengan urutan berikut.\\n\\n(1) Masukkan tanah ke dalam pot.\\n(2) Siram tanah hingga basah.\\n(3) Masukkan benih cabai ke dalam tanah.\\n(4) Letakkan pot di tempat yang terkena sinar matahari.\\n(5) Siapkan pot, tanah, dan benih cabai.",q:"Kesalahan urutan dalam teks tersebut adalah ....",o:["langkah (1) harus dilakukan sebelum menyiapkan alat dan bahan.","langkah (4) harus dilakukan sebelum memasukkan benih cabai.","langkah (5) seharusnya ditempatkan pada awal karena merupakan tahap persiapan.","langkah (2) harus dilakukan sebelum menyiapkan pot."],a:2},
+{stimulus:"Perhatikan petunjuk membuat kerajinan berikut!\\n\\n• Siapkan kertas warna, gunting, lem, dan pensil.\\n• Gambar pola bunga pada kertas warna.\\n• Gunting pola sesuai garis gambar.\\n• Tempelkan bagian bunga menggunakan lem.\\n\\nSeorang siswa ingin menyempurnakan teks prosedur tersebut agar hasil kerajinan lebih rapi.",q:"Langkah tambahan yang paling tepat adalah ....",o:["Mengganti semua bahan dengan bahan yang lebih mahal.","Memeriksa kembali hasil tempelan dan merapikan bagian yang belum melekat.","Menggunting seluruh kertas menjadi potongan kecil sebelum menggambar pola.","Menyimpan semua alat sebelum mulai membuat kerajinan."],a:1}
+];
+let answers=Array(30).fill(null), doubts=Array(30).fill(false), current=0, seconds=75*60, timerId=null, student={};
+const $=id=>document.getElementById(id);
+$("logoInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{$("logoWrap").innerHTML='<img alt="Logo sekolah" src="'+reader.result+'">'};reader.readAsDataURL(f)});
+$("startBtn").onclick=()=>{
+ const nama=$("nama").value.trim(),nisn=$("nisn").value.trim(),token=$("token").value.trim();
+ if(!nama||!nisn||!token){$("loginError").textContent="Nama, NISN, dan token wajib diisi.";return}
+ if(token.toUpperCase()!=="VL3URA"){$("loginError").textContent="Maaf, token yang Anda masukkan salah. Silakan ulangi Kembali.";return}
+ student={nama,nisn};$("loginError").textContent="";
+ $("identitySummary").innerHTML="<strong>Nama:</strong> "+escapeHtml(nama)+"<br><strong>NISN:</strong> "+escapeHtml(nisn);
+ $("instructionModal").classList.remove("hidden");
+};
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("understoodBtn").onclick=()=>{$("instructionModal").classList.add("hidden");$("startScreen").classList.add("hidden");$("credit").classList.add("hidden");$("examScreen").classList.remove("hidden");render();startTimer()};
+function render(){
+ const q=questions[current];$("qMeta").textContent=`Soal ${current+1} dari 30`;
+ $("stimulus").textContent=q.stimulus;$("instruction").textContent="";
+ $("questionText").textContent=q.q;$("options").innerHTML="";
+ q.o.forEach((opt,i)=>{const b=document.createElement("button");b.type="button";b.className="option"+(answers[current]===i?" selected":"");b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${escapeHtml(opt)}</span>`;b.onclick=()=>{answers[current]=i;doubts[current]=false;render()};$("options").appendChild(b)});
+ $("skipBtn").onclick=()=>goNext();$("doubtBtn").onclick=()=>{doubts[current]=!doubts[current];goNext()};
+ $("numberGrid").innerHTML="";
+ for(let i=0;i<30;i++){const b=document.createElement("button");b.className="number";if(answers[i]!==null)b.classList.add("answered");else if(doubts[i])b.classList.add("doubt");if(i===current)b.classList.add("current");b.textContent=i+1;b.onclick=()=>{current=i;render()};$("numberGrid").appendChild(b)}
+ $("progress").textContent=`Terjawab: ${answers.filter(x=>x!==null).length} dari 30`;
+ $("finishBtn").classList.toggle("hidden",current!==29);
+}
+function goNext(){if(current<29){current++;render()}else{$("finishBtn").classList.remove("hidden")}}
+$("finishBtn").onclick=finish;
+function startTimer(){updateTimer();timerId=setInterval(()=>{seconds--;updateTimer();if(seconds<=0){clearInterval(timerId);finish(true)}},1000)}
+function updateTimer(){const m=Math.floor(seconds/60),s=seconds%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");if(seconds<=300)$("timer").style.background="#b42318"}
+function finish(auto=false){
+ if(!auto&&!confirm("Apakah Anda yakin ingin menyelesaikan ujian?"))return;
+ clearInterval(timerId);let correct=0;questions.forEach((q,i)=>{if(answers[i]===q.a)correct++});
+ const score=(correct*100/30).toFixed(2).replace(".",",");
+ $("examScreen").classList.add("hidden");$("resultScreen").classList.remove("hidden");
+ $("score").textContent=score;$("resultIdentity").textContent=`Nama: ${student.nama} · NISN: ${student.nisn} · Jawaban benar: ${correct} dari 30`+(auto?" · Waktu telah habis.":"");
+}
+</script>
+</body>
+</html>
